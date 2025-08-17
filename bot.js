@@ -22,7 +22,7 @@ class MultiChatNotificationBot {
             const practiceCount = parseInt(match[2]);
             
             if (msg.chat.type === 'private') {
-                this.bot.sendMessage(chatId, '✨ Добро пожаловать! Эта команда предназначена для групповых чатов. Пожалуйста, добавьте меня в групповой чат для работы с практиками.');
+                this.bot.sendMessage(chatId, 'Добро пожаловать! Эта команда предназначена для групповых чатов. Пожалуйста, добавьте меня в групповой чат для работы с практиками ✨');
                 return;
             }
             
@@ -134,10 +134,11 @@ ${practiceCount === 1 ? 'Это единственная практика - её
             const threeDaysBefore = new Date(practiceDeadline);
             threeDaysBefore.setDate(practiceDeadline.getDate() - 3);
 
+            // Уведомление за 3 дня
             if (threeDaysBefore > new Date()) {
                 notifications.push({
                     date: threeDaysBefore,
-                    message: this.createThreeDayMessage(name, i, practiceDeadline, endDate)
+                    message: this.createThreeDayMessage(name, i, practiceDeadline, endDate, practiceCount)
                 });
             }
         }
@@ -187,20 +188,6 @@ ${clientName}, через 3 дня у нас приблизительный ор
         }
     }
 
-    createFinalReminderMessage(clientName, finalDeadline) {
-        return `🌟 Важное напоминание о финальном сроке разработки
-
-${clientName}, через 3 дня наступает финальный срок разработки - ${this.formatDate(finalDeadline)}.
-
-💎 Это ключевая дата завершения всего пути. В отличие от промежуточных ориентиров, этот срок является важным рубежом.
-
-🤗 Понимаем, что каждый работает в своём ритме. Команда и проводник всегда готовы поддержать на финальном этапе.
-
-💫 Если нужна помощь или есть вопросы - обращайтесь. Мы верим в успешное завершение!
-
-С теплотой и поддержкой всей команды 🌸`;
-    }
-
     stopChatNotifications(chatId) {
         this.stopChatTasks(chatId);
         const client = this.clients.get(chatId);
@@ -210,7 +197,7 @@ ${clientName}, через 3 дня наступает финальный сро�
             this.saveClientsData();
             this.bot.sendMessage(chatId, `Напоминания для ${client.name} завершены. Благодарим за совместный путь 💫`);
         } else {
-            this.bot.sendMessage(chatId, '✨ В данном чате напоминания не активированы.');
+            this.bot.sendMessage(chatId, 'В данном чате напоминания не активированы ✨');
         }
     }
 
@@ -226,7 +213,7 @@ ${clientName}, через 3 дня наступает финальный сро�
         const client = this.clients.get(chatId);
         
         if (!client) {
-            this.bot.sendMessage(chatId, '✨ Чат пока не настроен. Используйте /setup Имя Количество для начала пути.');
+            this.bot.sendMessage(chatId, 'Чат пока не настроен. Используйте /setup Имя Количество для начала пути ✨');
             return;
         }
 
@@ -308,7 +295,7 @@ ${clientName}, через 3 дня наступает финальный сро�
     }
 }
 
-// ЗАМЕНИТЕ НА ВАШ ТОКЕН!
+// ВАЖНО: Для облака используем переменную окружения, для локального запуска - прямой токен
 const BOT_TOKEN = process.env.BOT_TOKEN || '8024864374:AAFMYhdKrfulQCAO6ZvEoRf8peU2CgifPwc';
 
 try {
